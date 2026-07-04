@@ -1,0 +1,112 @@
+version: "3.9"
+services:
+  mysql-usuarios:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: recruitai_usuarios
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test:
+        ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mysql-vacantes:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: recruitai_vacantes
+    ports:
+      - "3308:3306"
+    healthcheck:
+      test:
+        ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mysql-evaluaciones:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: recruitai_evaluaciones
+    ports:
+      - "3309:3306"
+    healthcheck:
+      test:
+        ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  config-server:
+    build: ./config-server
+    ports:
+      - "8888:8888"
+    depends_on:
+      - mysql-usuarios
+      - mysql-vacantes
+      - mysql-evaluaciones
+
+  eureka-server:
+    build: ./eureka-server
+    ports:
+      - "8761:8761"
+    depends_on:
+      - config-server
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - config-server
+      - eureka-server
+
+  usuario-service:
+    build: ./usuario-service
+    ports:
+      - "9001:9001"
+    environment:
+      SERVER_PORT: 9001
+      DB_URL: jdbc:mysql://mysql-usuarios:3306/recruitai_usuarios?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: root
+      DB_PASSWORD: root123
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      - config-server
+      - eureka-server
+      - mysql-usuarios
+
+  vacante-service:
+    build: ./vacante-service
+    ports:
+      - "9002:9002"
+    environment:
+      SERVER_PORT: 9002
+      DB_URL: jdbc:mysql://mysql-vacantes:3306/recruitai_vacantes?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: root
+      DB_PASSWORD: root123
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      - config-server
+      - eureka-server
+      - mysql-vacantes
+
+  evaluacion-service:
+    build: ./evaluacion-service
+    ports:
+      - "9003:9003"
+    environment:
+      SERVER_PORT: 9003
+      DB_URL: jdbc:mysql://mysql-evaluaciones:3306/recruitai_evaluaciones?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: root
+      DB_PASSWORD: root123
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      - config-server
+      - eureka-server
+      - mysql-evaluaciones

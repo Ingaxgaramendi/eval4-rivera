@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:http://config-server:8888
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: usuario-service
+            uri: lb://usuario-service
+            predicates:
+              - Path=/usuarios/**
+          - id: vacante-service
+            uri: lb://vacante-service
+            predicates:
+              - Path=/vacantes/**
+          - id: postulacion-service
+            uri: lb://vacante-service
+            predicates:
+              - Path=/postulaciones/**
+          - id: evaluacion-service
+            uri: lb://evaluacion-service
+            predicates:
+              - Path=/evaluaciones/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

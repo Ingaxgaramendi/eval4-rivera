@@ -1,0 +1,34 @@
+server:
+  port: ${SERVER_PORT:9001}
+
+spring:
+  application:
+    name: usuario-service
+  config:
+    import: optional:configserver:http://config-server:8888
+  datasource:
+    url: ${DB_URL:jdbc:mysql://mysql-usuarios:3306/recruitai_usuarios?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://eureka-server:8761/eureka/}

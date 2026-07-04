@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "RecruitAI API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Registro",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ana Pérez\",\n  \"email\": \"ana@recruitai.com\",\n  \"password\": \"123456\",\n  \"rol\": \"CANDIDATO\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/registro",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "registro"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@recruitai.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "login"]
+            }
+          }
+        },
+        {
+          "name": "Listar usuarios",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vacantes",
+      "item": [
+        {
+          "name": "Crear vacante",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Desarrollador Java\",\n  \"descripcion\": \"Vacante para backend\",\n  \"empresa\": \"RecruitAI\",\n  \"ubicacion\": \"Lima\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vacantes",
+              "host": ["{{baseUrl}}"],
+              "path": ["vacantes"]
+            }
+          }
+        },
+        {
+          "name": "Listar vacantes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/vacantes",
+              "host": ["{{baseUrl}}"],
+              "path": ["vacantes"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Postulaciones",
+      "item": [
+        {
+          "name": "Postular a vacante",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/postulaciones/{{usuarioId}}/{{vacanteId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["postulaciones", "{{usuarioId}}", "{{vacanteId}}"]
+            }
+          }
+        },
+        {
+          "name": "Listar postulaciones por usuario",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/postulaciones/usuario/{{usuarioId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["postulaciones", "usuario", "{{usuarioId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Evaluaciones",
+      "item": [
+        {
+          "name": "Registrar evaluación automática",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/evaluaciones/auto/{{usuarioId}}/{{vacanteId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["evaluaciones", "auto", "{{usuarioId}}", "{{vacanteId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
